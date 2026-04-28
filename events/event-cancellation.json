@@ -1,0 +1,20 @@
+{
+  "orderId": "ORD-49987",
+  "customerId": "CUST-77101",
+  "dealerId": "DEALER-TX-042",
+  "modelCode": "SUV-X5-2026",
+  "trimLevel": "PREMIUM",
+  "color": "SILVER",
+  "vehiclePrice": 58000,
+  "addOns": ["SUNROOF"],
+  "homeDelivery": false,
+  "deliveryAddress": null,
+  "orderDate": "2026-04-20T10:00:00Z",
+  "cancellationReason": "CUSTOMER_CHANGE_OF_MIND",
+  "customer": {
+    "customerId": "CUST-77101",
+    "creditScore": 710,
+    "existingAutoLoans": 0,
+    "preferredContact": "EMAIL"
+  }
+}

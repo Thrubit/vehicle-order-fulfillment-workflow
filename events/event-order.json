@@ -1,0 +1,19 @@
+{
+  "orderId": "ORD-50001",
+  "customerId": "CUST-88201",
+  "dealerId": "DEALER-TX-042",
+  "modelCode": "SUV-X5-2026",
+  "trimLevel": "PREMIUM",
+  "color": "MIDNIGHT_BLUE",
+  "vehiclePrice": 58000,
+  "addOns": ["SUNROOF", "HEATED_SEATS"],
+  "homeDelivery": false,
+  "deliveryAddress": null,
+  "orderDate": "2026-04-25T09:00:00Z",
+  "customer": {
+    "customerId": "CUST-88201",
+    "creditScore": 730,
+    "existingAutoLoans": 0,
+    "preferredContact": "EMAIL"
+  }
+}

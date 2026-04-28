@@ -1,0 +1,88 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Thrubit Vehicle Order Fulfillment Workflow Sample
+
+Resources:
+  ValidateOrderFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: validate-order.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  CheckInventoryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: check-inventory.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  RunCreditCheckFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: run-credit-check.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  ScheduleProductionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: schedule-production.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  ArrangeDeliveryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: arrange-delivery.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  NotifyCustomerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: notify-customer.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  CancelOrderFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: cancel-order.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  VehicleOrderPipeline:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: VehicleOrderPipeline
+      Description: This workflow models a complete end-to-end vehicle order fulfillment pipeline using AWS Step Functions. It validates the incoming order, checks dealer inventory, runs a customer credit check, schedules production or dealer allocation, arranges delivery logistics, and notifies the customer on confirmation.
+      DefinitionUri: statemachines/vehicle-order-pipeline.asl.json
+
+  BulkOrderProcessing:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: BulkOrderProcessing
+      Description: This workflow processes a batch of vehicle orders concurrently using a Map state, with a maximum concurrency of 3. Each order in the batch is independently validated and screened for inventory availability and credit eligibility in parallel branches before being confirmed or rejected.
+      DefinitionUri: statemachines/bulk-order-processing.asl.json
+
+  OrderCancellation:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: OrderCancellation
+      Description: This workflow handles the end-to-end cancellation of a previously placed vehicle order. It validates cancellation eligibility, enforces a brief cooling-off Wait period to allow in-flight production and finance operations to settle, then runs concurrent inventory and credit reversal checks using a Parallel state before releasing the order or failing the cancellation with a structured error.
+      DefinitionUri: statemachines/order-cancellation.asl.json
+
+  ExpressCreditCheck:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: ExpressCreditCheck
+      Description: This workflow provides a low-latency express path for time-sensitive vehicle financing decisions. It immediately runs a credit assessment on the incoming request and, if approved, reserves the vehicle in inventory, then applies a brief Wait to allow the reservation to propagate to dealer management systems before completing with a Succeed or Fail terminal state.
+      DefinitionUri: statemachines/express-credit-check.asl.json

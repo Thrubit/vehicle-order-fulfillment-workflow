@@ -1,0 +1,19 @@
+{
+  "orderId": "ORD-50010",
+  "customerId": "CUST-88210",
+  "dealerId": "DEALER-FL-033",
+  "modelCode": "SEDAN-C3-2026",
+  "trimLevel": "SPORT",
+  "color": "RED",
+  "vehiclePrice": 45000,
+  "addOns": ["HEATED_SEATS", "BACKUP_CAMERA"],
+  "homeDelivery": false,
+  "deliveryAddress": null,
+  "orderDate": "2026-04-25T11:00:00Z",
+  "customer": {
+    "customerId": "CUST-88210",
+    "creditScore": 665,
+    "existingAutoLoans": 2,
+    "preferredContact": "EMAIL"
+  }
+}

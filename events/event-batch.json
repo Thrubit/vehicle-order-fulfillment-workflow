@@ -1,0 +1,66 @@
+{
+  "orders": [
+    {
+      "orderId": "ORD-50001",
+      "customerId": "CUST-88201",
+      "dealerId": "DEALER-TX-042",
+      "modelCode": "SUV-X5-2026",
+      "trimLevel": "PREMIUM",
+      "color": "MIDNIGHT_BLUE",
+      "vehiclePrice": 58000,
+      "addOns": ["SUNROOF", "HEATED_SEATS"],
+      "homeDelivery": false,
+      "deliveryAddress": null,
+      "orderDate": "2026-04-25T09:00:00Z",
+      "customer": {
+        "customerId": "CUST-88201",
+        "creditScore": 730,
+        "existingAutoLoans": 0,
+        "preferredContact": "EMAIL"
+      }
+    },
+    {
+      "orderId": "ORD-50002",
+      "customerId": "CUST-88202",
+      "dealerId": "DEALER-CA-017",
+      "modelCode": "EV-SEDAN-2026",
+      "trimLevel": "SPORT",
+      "color": "CUSTOM",
+      "vehiclePrice": 72000,
+      "addOns": ["AUTOPILOT", "PREMIUM_AUDIO", "TINTED_WINDOWS", "ALL_WEATHER_MATS"],
+      "homeDelivery": true,
+      "deliveryAddress": {
+        "street": "221 Wilshire Blvd",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zip": "90001"
+      },
+      "orderDate": "2026-04-25T09:15:00Z",
+      "customer": {
+        "customerId": "CUST-88202",
+        "creditScore": 610,
+        "existingAutoLoans": 1,
+        "preferredContact": "SMS"
+      }
+    },
+    {
+      "orderId": "ORD-50003",
+      "customerId": "CUST-88203",
+      "dealerId": "DEALER-NY-005",
+      "modelCode": "TRUCK-F1-2026",
+      "trimLevel": "BASE",
+      "color": "WHITE",
+      "vehiclePrice": 42000,
+      "addOns": ["TOW_PACKAGE"],
+      "homeDelivery": false,
+      "deliveryAddress": null,
+      "orderDate": "2026-04-25T09:30:00Z",
+      "customer": {
+        "customerId": "CUST-88203",
+        "creditScore": 795,
+        "existingAutoLoans": 0,
+        "preferredContact": "EMAIL"
+      }
+    }
+  ]
+}
